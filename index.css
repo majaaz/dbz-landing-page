@@ -1,0 +1,685 @@
+:root {
+    --saiyan-gold: #FFD700;
+    --energy-blue: #00D9FF;
+    --dark-void: #0c0c14;
+    --orange-accent: #ff7a00;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: default;
+}
+
+body {
+    background-color: var(--dark-void);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+h1, h2, h3, .btn-text {
+    font-family: 'Bebas Neue', cursive;
+    letter-spacing: 2px;
+}
+
+/* Scroll Design */
+::-webkit-scrollbar {
+    width: 6px;
+}
+::-webkit-scrollbar-track {
+    background: var(--dark-void);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--saiyan-gold);
+    border-radius: 10px;
+}
+
+/* Hero Section Styles */
+.hero {
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    perspective: 2000px; /* Improved perspective for 3D tilt */
+}
+
+.video-bg-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -3;
+    overflow: hidden;
+}
+
+.hero-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: var(--transition-smooth);
+    object-fit: cover;
+}
+
+.hero-video.active {
+    opacity: 0.4; /* Subtle video background */
+}
+
+.hero:hover .hero-video#videoPeace {
+    opacity: 0;
+}
+
+.hero:hover .hero-video#videoBattle {
+    opacity: 0.6;
+}
+
+.hero-bg-peace, .hero-bg-battle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    transition: var(--transition-smooth);
+    z-index: -2;
+}
+
+.hero-bg-peace {
+    background-image: url('assets/bg-peace.jfif');
+    opacity: 1;
+}
+
+.hero-bg-battle {
+    background-image: url('assets/bg-battle.jfif');
+    opacity: 0;
+    transform: scale(1.1);
+}
+
+.hero:hover .hero-bg-peace {
+    opacity: 0;
+}
+
+.hero:hover .hero-bg-battle {
+    opacity: 0.6;
+    transform: scale(1);
+}
+
+.lightning-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/lightning.jpg');
+    background-size: cover;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.hero:hover .lightning-overlay {
+    animation: lightningFlash 4s infinite;
+}
+
+@keyframes lightningFlash {
+    0%, 95%, 100% { opacity: 0; }
+    96%, 98% { opacity: 0.2; }
+    97%, 99% { opacity: 0.4; }
+}
+
+.goku-wrapper {
+    position: relative;
+    width: 450px;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition-smooth);
+    z-index: 10;
+}
+
+.goku {
+    position: absolute;
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition-smooth);
+    mix-blend-mode: multiply; /* Removes white background */
+}
+
+.goku.ssj {
+    opacity: 0;
+    filter: drop-shadow(0 0 50px var(--saiyan-gold)) brightness(1.2);
+    transform: scale(0.9) translateY(20px);
+}
+
+.goku-wrapper::before {
+    content: '';
+    position: absolute;
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+    z-index: -1;
+    opacity: 0.5;
+}
+
+.aura {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    object-fit: contain;
+    opacity: 0;
+    z-index: -1;
+    transition: var(--transition-smooth);
+    pointer-events: none;
+}
+
+.hero:hover .goku.base {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+    visibility: hidden;
+}
+
+.hero:hover .goku.ssj {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1.05) translateY(0);
+    z-index: 15;
+}
+
+.hero:hover .aura {
+    opacity: 0.8;
+    animation: auraPulse 2s infinite ease-in-out;
+}
+
+@keyframes auraPulse {
+    0%, 100% { transform: scale(1); filter: brightness(1) drop-shadow(0 0 30px var(--saiyan-gold)); }
+    50% { transform: scale(1.1); filter: brightness(1.3) drop-shadow(0 0 60px var(--saiyan-gold)); }
+}
+
+.hero-text {
+    position: relative;
+    text-align: center;
+    margin-top: -50px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.hero-text h1 {
+    font-size: 5rem;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+    transition: var(--transition-smooth);
+}
+
+.hero:hover .hero-text h1 {
+    color: var(--saiyan-gold);
+    text-shadow: 0 0 40px var(--saiyan-gold);
+}
+
+.hero-text p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 4px;
+    opacity: 0.8;
+}
+
+/* Transformations Section */
+.transformations {
+    padding: 100px 5%;
+    background: linear-gradient(to bottom, var(--dark-void), #151520);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.section-header h2 {
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.accent-line {
+    width: 100px;
+    height: 4px;
+    background: var(--saiyan-gold);
+    margin: 0 auto;
+    box-shadow: 0 0 15px var(--saiyan-gold);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+    border-color: var(--saiyan-gold);
+    box-shadow: 0 20px 40px rgba(255, 215, 0, 0.1);
+}
+
+.card.highlight:hover {
+    border-color: var(--energy-blue);
+    box-shadow: 0 20px 40px rgba(0, 217, 255, 0.1);
+}
+
+.card-inner {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card img {
+    width: 200px;
+    height: 250px;
+    object-fit: contain;
+    margin-bottom: 25px;
+    transition: var(--transition-smooth);
+    mix-blend-mode: multiply; /* Removes white background */
+}
+
+.card:hover img {
+    transform: scale(1.1) rotate(360deg);
+}
+
+.card h3 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: var(--saiyan-gold);
+}
+
+.card.highlight h3 {
+    color: var(--energy-blue);
+}
+
+/* Battles Gallery */
+.battles {
+    padding: 100px 5%;
+    overflow: hidden;
+}
+
+.horizontal-gallery {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    padding: 20px 0;
+    scrollbar-width: none;
+}
+
+.horizontal-gallery::-webkit-scrollbar {
+    display: none;
+}
+
+.battle-item {
+    min-width: 450px;
+    height: 300px;
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.battle-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition-smooth);
+}
+
+.battle-item:hover img {
+    transform: scale(1.15);
+}
+
+.battle-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 30px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    transform: translateY(20px);
+    opacity: 0;
+    transition: var(--transition-smooth);
+}
+
+.battle-item:hover .battle-info {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.battle-info span {
+    font-size: 0.8rem;
+    color: var(--saiyan-gold);
+    letter-spacing: 2px;
+}
+
+.battle-info h4 {
+    font-size: 1.8rem;
+}
+
+/* Quotes Section */
+.quotes {
+    padding: 120px 5%;
+    background: url('assets/bg-peace.jfif') center/cover fixed;
+    position: relative;
+}
+
+.quotes::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(12, 12, 20, 0.9);
+}
+
+.quote-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 1;
+}
+
+.quote-card {
+    margin-bottom: 60px;
+    padding-left: 40px;
+    border-left: 5px solid var(--saiyan-gold);
+}
+
+.quote-card p {
+    font-size: 2.5rem;
+    font-family: 'Bebas Neue', cursive;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.quote-author {
+    color: var(--saiyan-gold);
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Kamehameha Section */
+.kamehameha-section {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+.impact-flash {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    z-index: 100;
+    pointer-events: none;
+}
+
+.kamehameha-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 1400px;
+    position: relative;
+}
+
+.goku-attack-container {
+    position: relative;
+    width: 400px;
+    z-index: 50;
+}
+
+.goku-kame {
+    width: 100%;
+    transition: transform 0.3s ease;
+    mix-blend-mode: multiply; /* Removes white background */
+}
+
+.goku-attack-container::before {
+    content: '';
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    top: 10%;
+    left: 10%;
+    background: radial-gradient(circle, rgba(0, 217, 255, 0.6) 0%, rgba(0, 217, 255, 0) 70%);
+    z-index: -1;
+}
+
+.energy-charge {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, var(--energy-blue), #ffffff);
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    box-shadow: 0 0 50px var(--energy-blue);
+    opacity: 0;
+}
+
+.beam-container {
+    flex-grow: 1;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+}
+
+.beam {
+    position: absolute;
+    height: 100%;
+    width: 0;
+    left: -50px;
+    top: 0;
+    object-fit: fill;
+    opacity: 0;
+    filter: drop-shadow(0 0 40px var(--energy-blue));
+}
+
+.attack-controls {
+    margin-top: 50px;
+    text-align: center;
+}
+
+.btn-kame {
+    background: transparent;
+    border: none;
+    position: relative;
+    padding: 20px 60px;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 50px;
+}
+
+.btn-text {
+    position: relative;
+    z-index: 1;
+    font-size: 2rem;
+    color: var(--white);
+    transition: var(--transition-smooth);
+}
+
+.btn-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange-accent), #ff4800);
+    box-shadow: 0 0 30px var(--orange-accent);
+    border-radius: 50px;
+}
+
+.btn-kame:hover .btn-text {
+    transform: scale(1.1);
+    color: #fff;
+}
+
+.btn-kame:hover .btn-glow {
+    background: linear-gradient(90deg, var(--energy-blue), #00a2ff);
+    box-shadow: 0 0 50px var(--energy-blue);
+}
+
+.instruction {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    opacity: 0.5;
+}
+
+/* Animations for JS trigger */
+.charging .energy-charge {
+    opacity: 1;
+    animation: chargeGrow 1s forwards;
+}
+
+.charging .goku-kame {
+    animation: shake 0.1s infinite;
+}
+
+.attacking .beam {
+    opacity: 1;
+    width: 1500px;
+    animation: beamPulsate 0.2s infinite;
+}
+
+@keyframes chargeGrow {
+    0% { width: 0; height: 0; }
+    100% { width: 120px; height: 120px; }
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    100% { transform: translate(1px, -1px) rotate(0deg); }
+}
+
+@keyframes beamPulsate {
+    0%, 100% { height: 300px; filter: brightness(1); }
+    50% { height: 320px; filter: brightness(1.3); }
+}
+
+/* Scroll Revelations */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal.active img {
+    animation: rotate360 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes rotate360 {
+    0% { transform: rotate(0deg) scale(0.8); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Footer */
+footer {
+    padding: 80px 5%;
+    background: #000;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.logo {
+    font-family: 'Bebas Neue', cursive;
+    font-size: 3rem;
+    letter-spacing: 5px;
+}
+
+.logo span {
+    color: var(--saiyan-gold);
+}
+
+.socials {
+    display: flex;
+    gap: 30px;
+}
+
+.socials a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    opacity: 0.5;
+    transition: var(--transition-smooth);
+}
+
+.socials a:hover {
+    opacity: 1;
+    color: var(--saiyan-gold);
+}
+
+.copyright {
+    text-align: center;
+    font-size: 0.7rem;
+    opacity: 0.3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-text h1 { font-size: 3rem; }
+    .goku-wrapper { width: 300px; height: 400px; }
+    .battle-item { min-width: 300px; }
+    .quote-card p { font-size: 1.8rem; }
+    .kamehameha-wrapper { flex-direction: column; }
+    .goku-attack-container { width: 250px; }
+}

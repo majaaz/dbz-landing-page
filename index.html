@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saiyan Power Unleashed | Dragon Ball Z Tribute</title>
+    <meta name="description"
+        content="Experience the ultimate Saiyan transformation and trigger a legendary Kamehameha attack in this cinematic DBZ tribute.">
+    <link rel="stylesheet" href="index.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="video-bg-container">
+            <video id="videoPeace" class="hero-video active" autoplay muted loop playsinline>
+                <source src="assets/bg-peace.mp4" type="video/mp4">
+            </video>
+            <video id="videoBattle" class="hero-video" autoplay muted loop playsinline>
+                <source src="assets/bg-battle.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-bg-peace"></div>
+        <div class="hero-bg-battle"></div>
+        <div class="lightning-overlay"></div>
+
+        <div class="energy-particles" id="particles"></div>
+
+        <div class="goku-wrapper">
+            <img src="assets/goku-base.png" alt="Goku Base" class="goku base">
+            <img src="assets/goku-ssj.png" alt="Goku Super Saiyan" class="goku ssj">
+            <img src="assets/aura.png" alt="Golden Aura" class="aura">
+        </div>
+
+        <div class="hero-text">
+            <h1 class="glitch-text" data-text="SAIYAN POWER UNLEASHED">SAIYAN POWER UNLEASHED</h1>
+            <p>A cinematic tribute to the legend of Goku</p>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>SCROLL TO ASCEND</span>
+            <div class="arrow"></div>
+        </div>
+    </section>
+
+    <!-- Saiyan Transformations Section -->
+    <section class="transformations" id="transformations">
+        <div class="section-header">
+            <h2 class="reveal-text">THE SAIYAN ASCENSION</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="cards-grid">
+            <div class="card reveal">
+                <div class="card-inner">
+                    <img src="assets/goku-base.png" alt="Base Form">
+                    <div class="card-content">
+                        <h3>BASE FORM</h3>
+                        <p>The pure hearted warrior from Earth, beginning his journey to absolute power.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card reveal highlight">
+                <div class="card-inner">
+                    <img src="assets/goku-ssj.png" alt="Super Saiyan">
+                    <div class="card-content">
+                        <h3>SUPER SAIYAN</h3>
+                        <p>Unleashed through pure rage, this transformation defined an entire generation.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card reveal">
+                <div class="card-inner">
+                    <img src="assets/goku-ssj.png" alt="Super Saiyan Blue"
+                        style="filter: hue-rotate(180deg) brightness(1.2) drop-shadow(0 0 30px #00d9ff);">
+                    <div class="card-content">
+                        <h3>SAIYAN BLUE</h3>
+                        <p>The power of a God combined with the spirit of a Super Saiyan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legendary Battles Gallery -->
+    <section class="battles" id="battles">
+        <div class="section-header">
+            <h2 class="reveal-text">LEGENDARY CLASHES</h2>
+            <div class="accent-line"></div>
+        </div>
+        <div class="horizontal-gallery">
+            <div class="battle-item reveal">
+                <img src="assets/goku-vs-frieza.jpg" alt="Goku vs Frieza">
+                <div class="battle-info">
+                    <span>NAMEK SAGA</span>
+                    <h4>GOKU VS FRIEZA</h4>
+                </div>
+            </div>
+            <div class="battle-item reveal">
+                <img src="assets/goku-vs-cell.jpg" alt="Goku vs Cell">
+                <div class="battle-info">
+                    <span>CELL GAMES</span>
+                    <h4>GOKU VS CELL</h4>
+                </div>
+            </div>
+            <div class="battle-item reveal">
+                <img src="assets/goku-vs-buu.jpg" alt="Goku vs Majin Buu">
+                <div class="battle-info">
+                    <span>MAJIN BUU SAGA</span>
+                    <h4>GOKU VS BUU</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Anime Quotes Section -->
+    <section class="quotes" id="quotes">
+        <div class="quote-container">
+            <div class="quote-card reveal">
+                <p>"I am the hope of the universe. I am the answer to all living things that cry out for peace."</p>
+                <span class="quote-author">- Son Goku</span>
+            </div>
+            <div class="quote-card reveal">
+                <p>"Power comes in response to a need, not a desire. You have to create that need."</p>
+                <span class="quote-author">- Son Goku</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kamehameha Interaction Component -->
+    <section class="kamehameha-section" id="attack">
+        <div class="impact-flash" id="flash"></div>
+        <div class="kamehameha-wrapper">
+            <div class="goku-attack-container">
+                <img src="assets/goku-kamehameha.jfif" alt="Goku Kamehameha" class="goku-kame" id="gokuKame">
+                <div class="energy-charge" id="chargeBall"></div>
+            </div>
+            <div class="beam-container">
+                <img src="assets/kamehameha-beam.png" alt="Kamehameha Beam" class="beam" id="kameBeam">
+            </div>
+        </div>
+
+        <div class="attack-controls">
+            <button id="attackBtn" class="btn-kame">
+                <span class="btn-text">KAMEHAMEHA</span>
+                <span class="btn-glow"></span>
+            </button>
+            <p class="instruction">CLICK TO UNLEASH FINAL ATTACK</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">DBZ <span>TRIBUTE</span></div>
+            <p>Made with Saiyan Pride. All assets belong to their respective owners.</p>
+            <div class="socials">
+                <a href="#">INSTAGRAM</a>
+                <a href="#">TWITTER</a>
+                <a href="#">YOUTUBE</a>
+            </div>
+        </div>
+        <div class="copyright">© 2026 DBZ CINETRONIC</div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
